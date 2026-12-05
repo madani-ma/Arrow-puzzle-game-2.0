@@ -541,7 +541,7 @@ export function getTodayDateKey(): string {
 }
 
 export function generateDailyLevel(dateKey: string = getTodayDateKey()): LevelData {
-  const seed = hashString(`arrow-escape-daily-${dateKey}`);
+  const seed = hashString(`arrow-route-daily-${dateKey}`);
   const level = generateLevel(38, seed);
   return {
     ...level,

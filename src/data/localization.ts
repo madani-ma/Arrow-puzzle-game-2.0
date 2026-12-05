@@ -73,7 +73,7 @@ export interface Translations {
 }
 
 const EN: Translations = {
-  gameTitle: 'Arrow Escape',
+  gameTitle: 'Arrow Route',
   subtitle: 'Clear the board by guiding every arrow out in order.',
   play: 'Play',
   continueLevel: 'Continue',
@@ -96,7 +96,7 @@ const EN: Translations = {
   resetConfirmBody: 'This will clear your completed levels, stars, stats, and unlocked skins.',
   cancel: 'Cancel',
   confirmReset: 'Reset Data',
-  aboutGame: 'About Arrow Escape',
+  aboutGame: 'About Arrow Route',
   androidGuide: 'Android Build Guide',
   level: 'Level',
   moves: 'Moves',

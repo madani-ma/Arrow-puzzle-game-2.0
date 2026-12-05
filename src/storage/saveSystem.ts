@@ -2,7 +2,8 @@ import { ACHIEVEMENTS, ARROW_SKINS, BOARD_THEMES } from '../data/customization';
 import { TOTAL_CAMPAIGN_LEVELS } from '../engine/levelGenerator';
 import { SaveState } from '../types/game';
 
-const STORAGE_KEY = 'arrow_escape_save_v1';
+const STORAGE_KEY = 'arrow_route_save_v1';
+const LEGACY_STORAGE_KEY = 'arrow_escape_save_v1';
 
 export function createDefaultSaveState(): SaveState {
   return {
@@ -46,7 +47,9 @@ export function createDefaultSaveState(): SaveState {
 export function loadSaveState(): SaveState {
   if (typeof window === 'undefined') return createDefaultSaveState();
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw =
+      window.localStorage.getItem(STORAGE_KEY) ??
+      window.localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return createDefaultSaveState();
     const parsed = JSON.parse(raw) as Partial<SaveState>;
     const def = createDefaultSaveState();

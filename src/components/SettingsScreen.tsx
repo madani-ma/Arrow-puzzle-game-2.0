@@ -229,14 +229,21 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
         {/* About & Android Build Guide */}
         <div className="pt-2 space-y-2.5">
-          <div className="p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#0F2547] dark:text-white">
-              <Info className="w-4 h-4 text-[#0EA5E9]" />
-              <span>{t.aboutGame}</span>
+          <div className="p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 flex items-start gap-3">
+            <img
+              src="/assets/aistudio/file_00000000cc288246b794bd8d114131e8_6a4e66f9.png"
+              alt={t.gameTitle}
+              className="w-11 h-11 rounded-xl shrink-0 object-cover shadow-sm"
+            />
+            <div>
+              <div className="flex items-center gap-1.5 text-sm font-bold text-[#0F2547] dark:text-white">
+                <Info className="w-4 h-4 text-[#0EA5E9]" />
+                <span>{t.aboutGame}</span>
+              </div>
+              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                Arrow Route is an original minimalist 2D logic puzzle game featuring 1,050 verified solvable levels, offline local saving, synthesized Web Audio feedback, and adaptive endless play.
+              </p>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
-              Arrow Escape is an original minimalist 2D logic puzzle game featuring 1,050 verified solvable levels, offline local saving, synthesized Web Audio feedback, and adaptive endless play.
-            </p>
           </div>
 
           <button
@@ -268,7 +275,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 2. Install Capacitor: <code>npm i @capacitor/core @capacitor/cli @capacitor/android</code>
               </p>
               <p className="font-sans">
-                3. Initialize & sync: <code>npx cap init "Arrow Escape" com.arrowescape.puzzle --web-dir dist && npx cap add android && npx cap sync</code>
+                3. Initialize & sync: <code>npx cap init "Arrow Route" com.arrowroute.puzzle --web-dir dist && npx cap add android && npx cap sync</code>
               </p>
               <p className="font-sans">
                 4. Open in Android Studio (<code>npx cap open android</code>) and build signed APK/AAB. Full details are in <code>ANDROID_BUILD.md</code>.

@@ -83,12 +83,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </button>
       </header>
 
-      {/* Single Focal Centerpiece: Current Level + Centered Round PLAY Button */}
-      <main className="flex-1 flex flex-col items-center justify-center pb-10 gap-10">
-        <div className="text-center select-none">
-          <div className="text-xs uppercase tracking-[0.2em] font-semibold text-slate-400 dark:text-slate-500 mb-2">
-            {t.gameTitle}
-          </div>
+      {/* Single Focal Centerpiece: Logo + Current Level + Centered Round PLAY Button */}
+      <main className="flex-1 flex flex-col items-center justify-center pb-8 gap-8">
+        <div className="flex flex-col items-center text-center select-none">
+          <img
+            src="/assets/aistudio/file_00000000cc288246b794bd8d114131e8_6a4e66f9.png"
+            alt={t.gameTitle}
+            className="w-24 h-24 sm:w-28 sm:h-28 rounded-[26px] shadow-[0_14px_34px_-10px_rgba(15,37,71,0.3)] dark:shadow-[0_14px_34px_-10px_rgba(0,0,0,0.7)] mb-5 object-cover"
+          />
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0F2547] dark:text-white font-mono-nums">
             {t.level} {save.currentLevel}
           </h1>
