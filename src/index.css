@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes arrow-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(var(--nudge-x, 0px), var(--nudge-y, 0px), 0) scale(0.97); }
+  45% { transform: translate3d(calc(var(--nudge-x, 0px) * -0.45), calc(var(--nudge-y, 0px) * -0.45), 0); }
+  70% { transform: translate3d(calc(var(--nudge-x, 0px) * 0.25), calc(var(--nudge-y, 0px) * 0.25), 0); }
+}
+
+@keyframes hint-pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(6, 182, 212, 0)); }
+  50% { transform: scale(1.06); filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.55)); }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -12px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--cx, 0px), 120px, 0) rotate(var(--cr, 240deg));
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-arrow-shake {
+  animation: arrow-shake 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-hint-pulse {
+  animation: hint-pulse 1.3s ease-in-out infinite;
+}
+
+.animate-confetti {
+  animation: confetti-fall 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pop-in {
+  animation: pop-in 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-arrow-shake,
+  .animate-hint-pulse,
+  .animate-confetti,
+  .animate-pop-in {
+    animation: none !important;
+  }
+}

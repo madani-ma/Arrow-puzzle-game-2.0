@@ -1,0 +1,6 @@
+{
+  "name": "Arrow Escape",
+  "description": "A minimalist 2D logic puzzle game with 1,000+ handcrafted and procedurally verified levels.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
