@@ -22,33 +22,42 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install deps
+      - name: Install dependencies
         run: npm install --legacy-peer-deps
 
       - name: Build web app
         run: npm run build
 
-      - name: Install Capacitor
-        run: npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
+      - name: Install Capacitor (Stable v6)
+        run: npm install --legacy-peer-deps @capacitor/core@^6.0.0 @capacitor/cli@^6.0.0 @capacitor/android@^6.0.0
 
-      - name: Init Capacitor
-        run: npx cap init "Arrow Escape" "com.arrowescape.puzzle" --web-dir dist
+      - name: Auto-detect web folder & create config
+        run: |
+          rm -f capacitor.config.ts capacitor.config.js capacitor.config.json
+          if [ -d "dist" ]; then WEB_DIR="dist"; elif [ -d "build" ]; then WEB_DIR="build"; else WEB_DIR="."; fi
+          cat << EOF > capacitor.config.json
+          {
+            "appId": "com.arrowescape.puzzle",
+            "appName": "Arrow Escape",
+            "webDir": "$WEB_DIR"
+          }
+          EOF
 
-      - name: Add Android platform
-        run: npx cap add android
-
-      - name: Sync Capacitor
-        run: npx cap sync android
-
-      - name: Grant execute permission for gradlew
-        run: chmod +x android/gradlew
+      - name: Add & Sync Android platform
+        run: |
+          rm -rf android
+          npx cap add android
+          npx cap sync android
 
       - name: Build APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: arrow-escape-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          
