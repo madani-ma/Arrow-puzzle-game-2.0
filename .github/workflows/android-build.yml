@@ -31,6 +31,9 @@ jobs:
       - name: Install Capacitor
         run: npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
 
+      - name: Init Capacitor
+        run: npx cap init "Arrow Escape" "com.arrowescape.puzzle" --web-dir dist
+
       - name: Add Android platform
         run: npx cap add android
 
