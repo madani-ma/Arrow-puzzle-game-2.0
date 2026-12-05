@@ -37,17 +37,40 @@ jobs:
           if [ -d "dist" ]; then WEB_DIR="dist"; elif [ -d "build" ]; then WEB_DIR="build"; else WEB_DIR="."; fi
           cat << EOF > capacitor.config.json
           {
-            "appId": "com.arrowescape.puzzle",
-            "appName": "Arrow Escape",
+            "appId": "com.arrowroute.puzzle",
+            "appName": "Arrow Route",
             "webDir": "$WEB_DIR"
           }
           EOF
 
-      - name: Add & Sync Android platform
+      - name: Add Android platform
         run: |
           rm -rf android
           npx cap add android
-          npx cap sync android
+
+      - name: Generate Android icons & assets
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#FFFFFF' --iconBackgroundColorDark '#000000'
+
+      - name: Set Android app_name in strings.xml
+        run: |
+          python3 -c '
+          import xml.etree.ElementTree as ET
+          path = "android/app/src/main/res/values/strings.xml"
+          tree = ET.parse(path)
+          root = tree.getroot()
+          for name in ("app_name", "title_activity_main"):
+              elem = root.find(f"./string[@name=\"{name}\"]")
+              if elem is not None:
+                  elem.text = "Arrow Route"
+              elif name == "app_name":
+                  new_elem = ET.SubElement(root, "string", {"name": "app_name"})
+                  new_elem.text = "Arrow Route"
+          tree.write(path, encoding="utf-8", xml_declaration=True)
+          '
+          cat android/app/src/main/res/values/strings.xml
+
+      - name: Sync Android platform
+        run: npx cap sync android
 
       - name: Build APK
         working-directory: android
@@ -58,6 +81,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: arrow-escape-apk
+          name: arrow-route-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          
